@@ -1,0 +1,63 @@
+plugins:
+  - rubocop-rails
+
+AllCops:
+  NewCops: enable
+  Exclude:
+    - db/migrate/**/*
+
+Style/ClassAndModuleChildren:
+  Enabled: false
+
+Style/Documentation:
+  Enabled: false
+
+Style/StringLiterals:
+  EnforcedStyle: single_quotes
+
+Style/AsciiComments:
+  Enabled: false
+
+Style/FrozenStringLiteralComment:
+  Enabled: false
+
+Metrics/MethodLength:
+  Exclude:
+    - spec/**/*
+    - app/models/**/*
+
+Metrics/BlockLength:
+  Exclude:
+    - spec/**/*
+
+Metrics/AbcSize:
+  Max: 50
+  Exclude:
+    - spec/**/*
+
+Metrics/CyclomaticComplexity:
+  Exclude:
+    - spec/**/*
+
+Metrics/PerceivedComplexity:
+  Exclude:
+    - spec/**/*
+
+Style/SafeNavigationChainLength:
+  Enabled: false
+
+Rails/InverseOf:
+  Enabled: false
+
+Rails/Date:
+  Exclude:
+    - spec/**/*
+
+Rails/SkipsModelValidations:
+  Exclude:
+    - spec/**/*
+    - app/models/**/*
+
+Style/FormatStringToken:
+  Exclude:
+    - spec/**/*

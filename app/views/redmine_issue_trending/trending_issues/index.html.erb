@@ -1,0 +1,53 @@
+<%= content_for :header_tags do %>
+  <%= stylesheet_link_tag 'redmine_issue_trending', plugin: 'redmine_issue_trending' %>
+  <%= javascript_include_tag 'redmine_issue_trending', plugin: 'redmine_issue_trending', type: 'module' %>
+<% end %>
+
+<div class="rit-page">
+  <div class="contextual rit-controls" data-controller="trending">
+    <%= select_tag :limit,
+          options_for_select([['10', 10], ['20', 20], ['50', 50], ['100', 100]], @limit),
+          data: { action: 'change->trending#changeLimit' } %>
+
+    <%= select_tag :snapshot_id,
+          options_for_select(@snapshots.map { |s| [format_time(s.calculated_at), s.id] }, params[:snapshot_id]),
+          include_blank: l(:label_trending_latest),
+          data: { action: 'change->trending#changeSnapshot' } %>
+  </div>
+
+  <h2><%= l(:label_trending_issues) %></h2>
+
+  <% if @scores.blank? %>
+    <p class="nodata"><%= l(:label_trending_no_data) %></p>
+  <% else %>
+    <table class="list issues rit-table">
+      <thead>
+        <tr>
+          <th class="rit-col-rank"><%= l(:label_trending_rank) %></th>
+          <th class="rit-col-id">ID</th>
+          <th class="rit-col-project"><%= l(:field_project) %></th>
+          <th class="rit-col-tracker"><%= l(:field_tracker) %></th>
+          <th class="rit-col-status"><%= l(:field_status) %></th>
+          <th class="rit-col-title"><%= l(:field_subject) %></th>
+          <th class="rit-col-comments"><%= l(:label_comment) %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @scores.each_with_index do |score, i| %>
+          <% issue = score.issue %>
+          <tr class="<%= cycle('odd', 'even') %>">
+            <td class="rit-col-rank"><%= i + 1 %></td>
+            <td class="rit-col-id"><%= link_to issue.id, issue_path(issue) %></td>
+            <td class="rit-col-project"><%= format_object(issue.project) %></td>
+            <td class="rit-col-tracker"><%= format_object(issue.tracker) %></td>
+            <td class="rit-col-status"><%= format_object(issue.status) %></td>
+            <td class="rit-col-title">
+              <%= link_to issue.subject, issue_path(issue) %>
+            </td>
+            <td class="rit-col-comments"><%= sprite_icon('comment') %> <%= score.comments_count %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% end %>
+</div>

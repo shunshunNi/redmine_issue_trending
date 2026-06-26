@@ -1,0 +1,59 @@
+.rit-page .rit-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.rit-page .rit-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.rit-page .rit-table th,
+.rit-page .rit-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid #ddd;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.rit-page .rit-table th {
+  background: #f5f5f5;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Non-title columns shrink to their content so the title gets the rest. */
+.rit-page .rit-col-rank,
+.rit-page .rit-col-id,
+.rit-page .rit-col-project,
+.rit-page .rit-col-tracker,
+.rit-page .rit-col-status,
+.rit-page .rit-col-comments {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.rit-page .rit-col-rank {
+  text-align: right;
+  color: #888;
+  font-size: 0.85em;
+}
+
+.rit-page .rit-col-id {
+  text-align: right;
+  font-family: monospace;
+  font-size: 0.9em;
+}
+
+.rit-page .rit-col-title {
+  width: auto;
+  text-align: left;
+  white-space: normal;
+}
+
+.rit-page .rit-col-comments {
+  text-align: right;
+  color: #555;
+}
